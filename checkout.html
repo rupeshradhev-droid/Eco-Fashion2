@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout - ECO FASHION</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="brand" href="index.html">ECO FASHION</a>
+  <a class="cart-link" href="cart.html">← YOUR BAG</a>
+</header>
+
+<main class="page-shell">
+  <p class="eyebrow">ALMOST YOURS</p>
+  <h1 class="page-title">DELIVERY DETAILS.</h1>
+
+  <div class="form-card" style="max-width:680px;margin-left:0">
+
+    <form id="checkoutForm">
+
+      <div class="form-row">
+        <div class="field">
+          <label>FULL NAME</label>
+          <input required placeholder="Your name">
+        </div>
+
+        <div class="field">
+          <label>PHONE NUMBER</label>
+          <input required pattern="[0-9]{10}" placeholder="10-digit number">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>EMAIL</label>
+        <input type="email" required placeholder="you@example.com">
+      </div>
+
+      <div class="field">
+        <label>HOUSE / STREET ADDRESS</label>
+        <textarea required rows="3" placeholder="Door no, street, area"></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label>CITY</label>
+          <input required placeholder="Chennai">
+        </div>
+
+        <div class="field">
+          <label>STATE</label>
+          <input required value="Tamil Nadu">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label>PIN CODE</label>
+          <input required pattern="[0-9]{6}" placeholder="6-digit PIN">
+        </div>
+
+        <div class="field">
+          <label>PAYMENT METHOD</label>
+          <select>
+            <option>Cash on Delivery (demo)</option>
+            <option>UPI (demo only)</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="btn btn-primary full">
+        PLACE DEMO ORDER ↗
+      </button>
+
+    </form>
+
+    <p class="muted" id="orderMsg"></p>
+    <p class="muted">
+      This is a front-end demo. No real payment or order is processed.
+    </p>
+
+  </div>
+</main>
+
+<script>
+document.querySelector("#checkoutForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  document.querySelector("#orderMsg").textContent =
+    "Thank you! Your demo order has been placed.";
+
+  localStorage.removeItem("ecoCart");
+});
+</script>
+
+</body>
+</html>

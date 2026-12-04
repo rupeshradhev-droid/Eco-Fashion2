@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shopping Bag - ECO FASHION</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="brand" href="index.html">ECO FASHION</a>
+  <a class="cart-link" href="index.html">CONTINUE SHOPPING ↗</a>
+</header>
+
+<main class="page-shell">
+  <p class="eyebrow">YOUR PICKS</p>
+  <h1 class="page-title">SHOPPING BAG.</h1>
+  <div id="cartContent"></div>
+</main>
+
+<script src="products.js"></script>
+<script src="app.js"></script>
+
+<script>
+function drawCart() {
+  let cart = JSON.parse(localStorage.getItem("ecoCart") || "[]");
+  let root = document.querySelector("#cartContent");
+
+  if (!cart.length) {
+    root.innerHTML = `
+      <div class="empty">
+        <h2>Your bag is waiting.</h2>
+        <p class="muted">Add a few styles you love.</p>
+        <a class="btn btn-primary" href="index.html#shop">
+          EXPLORE COLLECTION ↗
+        </a>
+      </div>`;
+    return;
+  }
+
+  let subtotal = 0;
+
+  let itemsHTML = cart.map(item => {
+    let product = products.find(p => p.id === item.id);
+
+    if (!product) return "";
+
+    subtotal += product.price * item.qty;
+
+    return `
+      <div class="cart-item">
+        <img src="${product.image}" alt="${product.name}">
+
+        <div>
+          <h3>${product.name}</h3>
+          <p>${product.category} / Size ${item.size || "M"}</p>
+          <b>${money(product.price)}</b>
+
+          <div class="qty">
+            <button onclick="changeQty(${product.id}, -1)">−</button>
+            <span>${item.qty}</span>
+            <button onclick="changeQty(${product.id}, 1)">+</button>
+          </div>
+
+          <button onclick="removeItem(${product.id})">Remove</button>
+        </div>
+
+        <b>${money(product.price * item.qty)}</b>
+      </div>`;
+  }).join("");
+
+  let delivery = subtotal >= 1999 ? 0 : 99;
+
+  root.innerHTML = `
+    <div class="cart-layout">
+      <div>${itemsHTML}</div>
+
+      <aside class="summary-card">
+        <h3>ORDER SUMMARY</h3>
+
+        <div class="summary-line">
+          <span>Subtotal</span>
+          <b>${money(subtotal)}</b>
+        </div>
+
+        <div class="summary-line">
+          <span>Delivery</span>
+          <b>${delivery === 0 ? "FREE" : money(delivery)}</b>
+        </div>
+
+        <div class="summary-line total">
+          <span>Total</span>
+          <b>${money(subtotal + delivery)}</b>
+        </div>
+
+        <a class="btn btn-primary full" href="checkout.html">
+          PROCEED TO CHECKOUT ↗
+        </a>
+      </aside>
+    </div>`;
+}
+
+function changeQty(id, amount) {
+  let cart = JSON.parse(localStorage.getItem("ecoCart") || "[]");
+  let item = cart.find(x => x.id === id);
+
+  if (!item) return;
+
+  item.qty += amount;
+
+  if (item.qty < 1) {
+    cart = cart.filter(x => x.id !== id);
+  }
+
+  localStorage.setItem("ecoCart", JSON.stringify(cart));
+  drawCart();
+}
+
+function removeItem(id) {
+  let cart = JSON.parse(localStorage.getItem("ecoCart") || "[]");
+
+  cart = cart.filter(x => x.id !== id);
+
+  localStorage.setItem("ecoCart", JSON.stringify(cart));
+  drawCart();
+}
+
+document.addEventListener("DOMContentLoaded", drawCart);
+</script>
+
+</body>
+</html>

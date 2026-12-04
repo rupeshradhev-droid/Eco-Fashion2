@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ECO FASHION — Wear Your Story</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+ <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-page="home">
+
+  <div class="announcement">  
+    MADE FOR EVERYDAY MOVEMENT ✦ FREE DELIVERY ON ORDERS ABOVE ₹1,999
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">E</span>
+      <span>ECO<span class="brand-light">FASHION</span>
+        <small>WEAR YOUR STORY</small>
+      </span>
+    </a>
+
+    <nav class="main-nav">
+      <a class="active" href="index.html">Home</a>
+      <a href="#shop">Shop</a>
+      <a href="#shop" data-filter-link="Men">Men</a>
+      <a href="#shop" data-filter-link="Women">Women</a>
+      <a href="#about">Our Story</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="themeToggle">☼</button>
+      <a class="icon-btn" href="login.html">♙</a>
+      <a class="cart-link" href="cart.html">BAG <span id="cartCount">0</span></a>
+      <button class="menu-toggle" id="menuToggle">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">✦ THE NEW SOUTH EDITION / 2026</p>
+
+        <h1>STYLE THAT<br><em>STAYS</em> WITH YOU.</h1>
+
+        <p class="hero-desc">
+          Rooted in Tamil culture. Made for the streets.
+          Discover everyday fashion with a little more character.
+        </p>
+
+        <div class="hero-buttons">
+          <a class="btn btn-primary" href="#shop">
+            EXPLORE COLLECTION ↗
+          </a>
+          <a class="text-link" href="#about">OUR PHILOSOPHY ↗</a>
+        </div>
+
+        <div class="hero-stats">
+          <div><strong>100+</strong><span>CURATED STYLES</span></div>
+          <div><strong>01</strong><span>LOCAL ROOTS</span></div>
+          <div><strong>∞</strong><span>WAYS TO STYLE</span></div>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <div class="hero-image-wrap">
+          <img
+            src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1200&q=90"
+            alt="Streetwear fashion">
+        </div>
+        <div class="hero-sticker">SOUTH<br>INDIA<br>✳</div>
+        <div class="hero-caption">DROP 01 — EVERYDAY ICONS</div>
+      </div>
+    </section>
+
+    <section class="ticker">
+      GOOD FITS. GOOD FEELING. ✳ ROOTED IN THE SOUTH. ✳ MADE TO MOVE.
+    </section>
+
+    <section class="section shop-section" id="shop">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">FIND YOUR EVERYDAY</p>
+          <h2>THE <em>COLLECTION</em></h2>
+        </div>
+        <p class="section-note">
+          100 styles. Your kind of statement.<br>
+          Find the fit that feels like you.
+        </p>
+      </div>
+
+      <div class="shop-toolbar">
+        <div class="filter-tabs" id="filterTabs">
+          <button class="filter-tab active" data-filter="All">ALL</button>
+          <button class="filter-tab" data-filter="Men">MEN</button>
+          <button class="filter-tab" data-filter="Women">WOMEN</button>
+        </div>
+
+        <div class="toolbar-right">
+          <label class="search-box">
+            <span>⌕</span>
+            <input id="searchInput" type="search" placeholder="Search styles...">
+          </label>
+
+          <select id="sortSelect">
+            <option value="featured">Featured</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+
+      <div class="pagination">
+        <button id="prevPage" class="page-btn" disabled>← PREVIOUS</button>
+        <span id="pageInfo">PAGE 1</span>
+        <button id="nextPage" class="page-btn">NEXT →</button>
+      </div>
+    </section>
+
+    <section class="editorial" id="about">
+      <div class="editorial-image">
+        <img
+          src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1100&q=85"
+          alt="Fashion collection">
+      </div>
+
+      <div class="editorial-copy">
+        <p class="eyebrow">A LITTLE ABOUT US</p>
+        <h2>LOCAL ROOTS.<br><em>GLOBAL ENERGY.</em></h2>
+        <p>
+          From the colours of our streets to the comfort of everyday cotton,
+          ECO FASHION celebrates personal style with a South Indian point of view.
+        </p>
+        <a class="btn btn-outline" href="contact.html">SAY HELLO ↗</a>
+      </div>
+    </section>
+
+    <section class="newsletter">
+      <p class="eyebrow">THE GOOD STUFF, FIRST</p>
+      <h2>GET IN THE <em>LOOP.</em></h2>
+      <p>New drops, fresh fits and updates from ECO FASHION.</p>
+
+      <form id="newsletterForm">
+        <input type="email" required placeholder="Your email address">
+        <button class="btn btn-primary">SUBSCRIBE ↗</button>
+      </form>
+
+      <small id="newsletterMsg"></small>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>
+      <a class="brand" href="index.html">
+        <span class="brand-mark">E</span>
+        <span>ECO<span class="brand-light">FASHION</span>
+          <small>WEAR YOUR STORY</small>
+        </span>
+      </a>
+      <p>Style with roots. Made for your everyday.</p>
+    </div>
+
+    <div>
+      <b>EXPLORE</b>
+      <a href="#shop">Shop all</a>
+      <a href="#shop" data-filter-link="Men">Men</a>
+      <a href="#shop" data-filter-link="Women">Women</a>
+    </div>
+
+    <div>
+      <b>HELP</b>
+      <a href="login.html">My account</a>
+      <a href="cart.html">Shopping bag</a>
+      <a href="contact.html">Contact</a>
+    </div>
+
+    <div>
+      <b>CONTACT</b>
+      <p>Santhosh</p>
+      <a href="mailto:santhosh@gmail.com">santhosh@gmail.com</a>
+      <a href="tel:9345137781">9345137781</a>
+    </div>
+
+    <div class="footer-bottom">
+      © 2026 ECO FASHION. STUDENT PROJECT DEMO.
+      <span>MADE IN TAMIL NADU ✳</span>
+    </div>
+  </footer>
+  
+
+<section class="location-section" id="location">
+
+  <div class="location-heading">
+    <p class="eyebrow">✦ FIND US HERE</p>
+    <h2>VISIT <em>ECO FASHION.</em></h2>
+    <p>Our location in Tamil Nadu, India.</p>
+  </div>
+
+  <div class="location-container">
+
+    <div class="location-info">
+      <span class="location-icon">📍</span>
+      <h3>ECO FASHION</h3>
+      <p>Sirupooluvapatti, Tiruppur, Tamil Nadu 641603, India</p>
+
+      <a
+        href="https://www.google.com/maps/place/Eco+Fashion/data=!4m7!3m6!1s0x3ba907e425cff13b:0xc6bef74ed4f3dfb1!8m2!3d11.107153!4d77.3100214!16s%2Fg%2F11twt0v2g4"
+        target="_blank"
+        class="btn btn-primary">
+        GET DIRECTIONS ↗
+      </a>
+    </div>
+
+    <div class="location-map">
+      <iframe
+        src="https://maps.google.com/maps?q=11.107153,77.3100214&z=16&output=embed"
+        width="100%"
+        height="400"
+        style="border:0;"
+        loading="lazy"
+        allowfullscreen>
+      </iframe>
+    </div>
+
+  </div>
+</section>
+
+  <div class="toast" id="toast"></div>
+
+<script src="products.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
+<script src="products.js"></script>
+<script src="app.js"></script>
+

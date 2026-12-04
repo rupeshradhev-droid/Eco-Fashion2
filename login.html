@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login - ECO FASHION</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="brand" href="index.html">ECO FASHION</a>
+  <a class="cart-link" href="index.html">← BACK TO SHOP</a>
+</header>
+
+<main class="page-shell">
+  <div class="form-card">
+    <p class="eyebrow">WELCOME BACK</p>
+    <h2>LOGIN TO YOUR ACCOUNT.</h2>
+
+    <form id="loginForm">
+      <div class="field">
+        <label>EMAIL ADDRESS</label>
+        <input type="email" id="email" required>
+      </div>
+
+      <div class="field">
+        <label>PASSWORD</label>
+        <input type="password" id="password" required minlength="4">
+      </div>
+
+      <button class="btn btn-primary full">LOGIN ↗</button>
+    </form>
+
+    <p class="muted">
+      New here? <a href="register.html">Create an account</a>
+    </p>
+
+    <p id="msg" class="muted"></p>
+  </div>
+</main>
+
+<script>
+document.querySelector("#loginForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const email = document.querySelector("#email").value;
+
+  localStorage.setItem("ecoUser", JSON.stringify({ email }));
+
+  document.querySelector("#msg").textContent =
+    "Demo login successful!";
+
+  setTimeout(() => {
+    location.href = "index.html";
+  }, 700);
+});
+</script>
+
+</body>
+</html>
